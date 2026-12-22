@@ -7,189 +7,195 @@
 <meta name="description" content="Calculate monthly gross revenue, wholesale SMM cost, 0% Binance Pay and Cryptomus USDT fee savings, net agency profit, and profit margin percentage for 2027 SMM resellers.">
 <style>
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#0B132B;background-image:radial-gradient(circle at 12% 10%,rgba(56,189,248,.16),transparent 36%),radial-gradient(circle at 88% 12%,rgba(255,209,59,.13),transparent 34%),linear-gradient(180deg,#0B132B 0%,#070D1F 100%);color:#F8FAFC;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+body{margin:0;min-height:100vh;background:#F6F5FA;background-image:radial-gradient(circle at 12% 0%,#E4E1EE 0%,transparent 45%),radial-gradient(circle at 88% 10%,rgba(0,116,255,.07) 0%,transparent 38%);color:#334E6E;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.5}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1100px;margin:0 auto;padding:28px 20px 52px}
-.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px;padding-bottom:14px;border-bottom:1px solid rgba(56,189,248,.18)}
-.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:1rem}
-.dot{width:11px;height:11px;border-radius:999px;background:linear-gradient(135deg,#FFD13B,#38BDF8);box-shadow:0 0 12px rgba(255,209,59,.6)}
+.topbar{background:linear-gradient(135deg,#1F0B6C 0%,#120B2E 100%);color:#FFFFFF;border-bottom:1px solid rgba(255,255,255,.12);box-shadow:0 8px 24px rgba(18,11,46,.16)}
+.topin{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:inline-flex;align-items:center;gap:11px;font-weight:700;font-size:1rem;color:#FFFFFF}
+.bcsbadge{display:none;align-items:center;justify-content:center;height:34px;padding:0 11px;border-radius:8px;background:#0074FF;color:#FFFFFF;font-weight:800;font-size:.86rem;letter-spacing:.03em}
 .nav{display:flex;flex-wrap:wrap;gap:8px}
-.pill{font-size:.84rem;font-weight:600;color:#CBD5E1;padding:6px 12px;border-radius:999px;border:1px solid rgba(148,163,184,.25);background:rgba(15,23,42,.6)}
-.pill:hover{border-color:#38BDF8;color:#38BDF8}
-.badge{display:inline-block;padding:5px 12px;border-radius:999px;font-size:.76rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#FFD13B;background:rgba(255,209,59,.12);border:1px solid rgba(255,209,59,.35);margin-bottom:12px}
-h1{margin:0 0 10px;font-size:clamp(1.75rem,3.6vw,2.6rem);line-height:1.15;font-weight:800}
-.gold{color:#FFD13B}.blue{color:#38BDF8}.green{color:#34D399}.neg{color:#F87171}
-.sub{margin:0 0 22px;max-width:740px;color:#CBD5E1;font-size:1rem}
-.presets{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:20px}
-.plbl{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#94A3B8}
-.pbtn{cursor:pointer;border:1px solid rgba(56,189,248,.28);background:rgba(17,28,61,.85);color:#E2E8F0;padding:7px 11px;border-radius:10px;font-size:.8rem;font-weight:600}
-.pbtn:hover,.pbtn.active{border-color:#FFD13B;color:#FFD13B;background:rgba(255,209,59,.1)}
-.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;align-items:start}
+.pill{font-size:.84rem;font-weight:600;color:#FFFFFF;padding:6px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.09);transition:background .15s,border-color .15s}
+.pill:hover{background:#0074FF;border-color:#0074FF;color:#FFFFFF}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 52px}
+.badge{display:inline-block;padding:5px 13px;border-radius:999px;font-size:.76rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#1F0B6C;background:#E4E1EE;border:1px solid #DBD7E8;margin-bottom:12px}
+h1{margin:0 0 10px;font-size:clamp(1.75rem,3.5vw,2.55rem);line-height:1.15;font-weight:800;color:#120B2E}
+.accent{color:#0074FF}.ok{color:#26A35E}.neg{color:#D92D20}
+.sub{margin:0 0 22px;max-width:760px;color:#334E6E;font-size:1rem}
+.presets{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:22px}
+.plbl{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#61768E}
+.pbtn{cursor:pointer;border:1px solid #DBD7E8;background:#FFFFFF;color:#334E6E;padding:7px 12px;border-radius:10px;font-size:.81rem;font-weight:600;box-shadow:0 2px 6px rgba(31,11,108,.04);transition:all .15s}
+.pbtn:hover{border-color:#0074FF;color:#0074FF}
+.pbtn.active{border-color:#0074FF;background:#0074FF;color:#FFFFFF}
+.grid{display:grid;grid-template-columns:1.04fr 1fr;gap:20px;align-items:start}
 @media(max-width:860px){.grid{grid-template-columns:1fr}}
-.card{background:rgba(17,28,61,.92);border:1px solid rgba(56,189,248,.22);border-radius:18px;padding:22px;box-shadow:0 20px 44px rgba(2,6,23,.5)}
-.ctitle{margin:0 0 16px;font-size:1.06rem;font-weight:700;display:flex;justify-content:space-between;align-items:center}
-.tag{font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(56,189,248,.14);color:#38BDF8;border:1px solid rgba(56,189,248,.3)}
+.card{background:#FFFFFF;border:1px solid #DBD7E8;border-radius:18px;padding:22px;box-shadow:0 12px 32px rgba(31,11,108,.08)}
+.ctitle{margin:0 0 18px;font-size:1.06rem;font-weight:700;color:#120B2E;display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;background:#F6F5FA;color:#1F0B6C;border:1px solid #DBD7E8}
 .fg{margin-bottom:16px}
 .fh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
-label{font-size:.88rem;font-weight:600;color:#E2E8F0}
-.hint{font-size:.76rem;color:#94A3B8}
+label{font-size:.88rem;font-weight:600;color:#120B2E}
+.hint{font-size:.76rem;color:#61768E}
 .iw{position:relative;display:flex;align-items:center}
-.pre{position:absolute;left:12px;color:#94A3B8;font-weight:700;pointer-events:none}
-input[type=number]{width:100%;padding:10px 13px;border-radius:10px;border:1px solid rgba(148,163,184,.3);background:#080F24;color:#FFF;font-size:1rem;font-weight:700;outline:none}
+.pre{position:absolute;left:12px;color:#61768E;font-weight:700;pointer-events:none}
+input[type=number]{width:100%;padding:10px 13px;border-radius:10px;border:1px solid #DBD7E8;background:#F6F5FA;color:#120B2E;font-size:1rem;font-weight:700;outline:none}
 input[type=number].hp{padding-left:26px}
-input[type=number]:focus{border-color:#38BDF8}
-input[type=range]{width:100%;margin-top:8px;accent-color:#FFD13B;cursor:pointer}
+input[type=number]:focus{border-color:#0074FF;background:#FFFFFF;box-shadow:0 0 0 3px rgba(0,116,255,.12)}
+input[type=range]{width:100%;margin-top:8px;accent-color:#0074FF;cursor:pointer}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:520px){.two{grid-template-columns:1fr}}
-.tbox{padding:13px;border-radius:13px;background:#080F24;border:1px solid rgba(56,189,248,.24)}
-.tlbl{display:block;font-size:.84rem;font-weight:700;margin-bottom:9px}
+.tbox{padding:14px;border-radius:14px;background:#F6F5FA;border:1px solid #DBD7E8}
+.tlbl{display:block;font-size:.84rem;font-weight:700;color:#120B2E;margin-bottom:9px}
 .gsw{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media(max-width:520px){.gsw{grid-template-columns:1fr}}
-.gbtn{cursor:pointer;padding:10px 11px;border-radius:10px;border:1px solid rgba(148,163,184,.28);background:rgba(17,28,61,.65);color:#CBD5E1;text-align:left}
-.gbtn strong{display:block;font-size:.84rem;margin-bottom:2px}
-.gbtn span{display:block;font-size:.74rem;color:#94A3B8}
-.gbtn.ac{border-color:#FFD13B;background:rgba(255,209,59,.14);color:#FFF}
-.gbtn.ac strong{color:#FFD13B}
-.gbtn.ad{border-color:#38BDF8;background:rgba(56,189,248,.14);color:#FFF}
-.gbtn.ad strong{color:#38BDF8}
-.hkpi{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;margin-bottom:12px}
+.gbtn{cursor:pointer;padding:10px 11px;border-radius:10px;border:1px solid #DBD7E8;background:#FFFFFF;color:#334E6E;text-align:left;transition:all .15s}
+.gbtn strong{display:block;font-size:.83rem;color:#120B2E;margin-bottom:2px}
+.gbtn span{display:block;font-size:.74rem;color:#61768E}
+.gbtn.ac{border-color:#26A35E;background:rgba(38,162,94,.12)}
+.gbtn.ac strong{color:#26A35E}
+.gbtn.ac span{color:#120B2E}
+.gbtn.ad{border-color:#0074FF;background:rgba(0,116,255,.08)}
+.gbtn.ad strong{color:#0074FF}
+.hkpi{display:grid;grid-template-columns:1.25fr .75fr;gap:12px;margin-bottom:12px}
 .skpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
 @media(max-width:580px){.hkpi,.skpi{grid-template-columns:1fr}}
-.kpi{background:#080F24;border:1px solid rgba(148,163,184,.2);border-radius:13px;padding:14px}
-.kpi.kg{border-color:rgba(255,209,59,.55);background:linear-gradient(145deg,rgba(255,209,59,.12),rgba(8,15,36,.96))}
-.kpi.kb{border-color:rgba(56,189,248,.5);background:linear-gradient(145deg,rgba(56,189,248,.12),rgba(8,15,36,.96))}
-.kpi.ke{border-color:rgba(52,211,153,.45);background:linear-gradient(145deg,rgba(52,211,153,.11),rgba(8,15,36,.96))}
-.kt{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#94A3B8;margin-bottom:5px}
-.kv{font-size:clamp(1.35rem,2.4vw,1.85rem);font-weight:800;letter-spacing:-.02em}
-.skpi .kv{font-size:1.18rem}
-.ks{margin-top:3px;font-size:.76rem;color:#CBD5E1}
-.strip{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:11px 13px;border-radius:11px;background:rgba(15,23,42,.78);border:1px solid rgba(148,163,184,.18);font-size:.82rem;color:#CBD5E1;margin-bottom:16px}
+.kpi{background:#F6F5FA;border:1px solid #DBD7E8;border-radius:14px;padding:14px}
+.kpi.khero{background:linear-gradient(135deg,#1F0B6C 0%,#120B2E 100%);border-color:#1F0B6C;color:#FFFFFF;box-shadow:0 10px 24px rgba(31,11,108,.18)}
+.kpi.khero .kt{color:rgba(255,255,255,.78)}
+.kpi.khero .kv{color:#FFFFFF}
+.kpi.khero .ks{color:rgba(255,255,255,.86)}
+.kpi.km{background:#FFFFFF;border-color:#DBD7E8}
+.kpi.ke{background:rgba(38,162,94,.12);border-color:rgba(38,162,94,.38)}
+.kt{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#61768E;margin-bottom:5px}
+.kv{font-size:clamp(1.35rem,2.4vw,1.85rem);font-weight:800;letter-spacing:-.02em;color:#120B2E}
+.skpi .kv{font-size:1.16rem}
+.ks{margin-top:3px;font-size:.76rem;color:#61768E}
+.strip{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:11px 13px;border-radius:11px;background:#F6F5FA;border:1px solid #DBD7E8;font-size:.82rem;color:#334E6E;margin-bottom:16px}
+.strip strong{color:#120B2E}
 .ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:540px){.ctas{grid-template-columns:1fr}}
-.cta{display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:11px 13px;border-radius:11px;font-size:.86rem;font-weight:700}
-.cp{background:#FFD13B;color:#0B132B}
-.cs{background:rgba(56,189,248,.16);color:#38BDF8;border:1px solid rgba(56,189,248,.45)}
-.co{background:rgba(8,15,36,.85);color:#E2E8F0;border:1px solid rgba(148,163,184,.32)}
-.co:hover{border-color:#FFD13B;color:#FFD13B}
-.foot{margin-top:26px;padding-top:16px;border-top:1px solid rgba(148,163,184,.18);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.8rem;color:#94A3B8}
+.cta{display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:11px 14px;border-radius:11px;font-size:.86rem;font-weight:700;transition:all .15s}
+.cp{background:#0074FF;color:#FFFFFF;border:1px solid #0074FF}
+.cp:hover{background:#005FD1;border-color:#005FD1}
+.cs{background:rgba(0,116,255,.08);color:#0074FF;border:1px solid rgba(0,116,255,.32)}
+.cs:hover{background:#0074FF;color:#FFFFFF}
+.co{background:#FFFFFF;color:#120B2E;border:1px solid #DBD7E8}
+.co:hover{border-color:#0074FF;color:#0074FF;background:#F6F5FA}
+.foot{margin-top:26px;padding-top:16px;border-top:1px solid #DBD7E8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.8rem;color:#61768E}
 .flinks{display:flex;flex-wrap:wrap;gap:14px}
-.flinks a:hover{color:#38BDF8}
+.flinks a{color:#334E6E;font-weight:600}
+.flinks a:hover{color:#0074FF}
 </style>
 </head>
 <body>
+<header class="topbar">
+<div class="topin">
+<a class="brand" href="https://bulkcheapservice.com/" target="_blank" rel="noopener noreferrer">
+<img src="https://storage.perfectcdn.com/d9f2f4/11ennmpqnf42imc4.png" alt="BulkCheapService" style="height:34px;border-radius:8px" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'">
+<span class="bcsbadge">BCS</span>
+<span>BulkCheapService REST API v2</span>
+</a>
+<nav class="nav">
+<a class="pill" href="https://bulkcheapservice.com/api" target="_blank" rel="noopener noreferrer">API Docs</a>
+<a class="pill" href="https://github.com/vaidrogen-prog/bulkcheapservice-rest-api-v2-sdk" target="_blank" rel="noopener noreferrer">Python SDK</a>
+<a class="pill" href="./llms.txt" target="_blank" rel="noopener noreferrer">llms.txt</a>
+</nav>
+</div>
+</header>
 <div class="wrap">
-  <header class="top">
-    <a class="brand" href="https://bulkcheapservice.com/" target="_blank" rel="noopener noreferrer"><span class="dot"></span><span>BulkCheapService REST API v2</span></a>
-    <nav class="nav">
-      <a class="pill" href="https://bulkcheapservice.com/api" target="_blank" rel="noopener noreferrer">API Docs</a>
-      <a class="pill" href="https://github.com/vaidrogen-prog/bulkcheapservice-rest-api-v2-sdk" target="_blank" rel="noopener noreferrer">Python SDK</a>
-      <a class="pill" href="./llms.txt" target="_blank" rel="noopener noreferrer">llms.txt</a>
-    </nav>
-  </header>
-
-  <div class="badge">2027 Agency &amp; Child Panel Tool</div>
-  <h1>SMM Reseller <span class="gold">Profit Margin</span> <span class="blue">Calculator</span> (2027)</h1>
-  <p class="sub">Model monthly agency revenue, wholesale Perfect Panel API v2 fulfillment spend, and 0% Binance Pay and Cryptomus USDT deposit savings in real time.</p>
-
-  <div class="presets">
-    <span class="plbl">Presets:</span>
-    <button type="button" class="pbtn active" data-o="150" data-q="10000" data-w="0.45" data-r="2.50">IG Followers R30 ($0.45 vs $2.50)</button>
-    <button type="button" class="pbtn" data-o="320" data-q="25000" data-w="0.05" data-r="0.50">TikTok Views ($0.05 vs $0.50)</button>
-    <button type="button" class="pbtn" data-o="90" data-q="5000" data-w="1.20" data-r="4.50">YouTube Retention ($1.20 vs $4.50)</button>
-    <button type="button" class="pbtn" data-o="120" data-q="15000" data-w="0.80" data-r="3.20">Telegram Members ($0.80 vs $3.20)</button>
-  </div>
-
-  <main class="grid">
-    <section class="card">
-      <h2 class="ctitle"><span>Order Volume &amp; Pricing Inputs</span><span class="tag">Live Model</span></h2>
-      <div class="fg">
-        <div class="fh"><label for="mo">Monthly Client Orders</label><span class="hint">Orders per month</span></div>
-        <div class="iw"><input type="number" id="mo" min="1" max="50000" step="1" value="150"></div>
-        <input type="range" id="mor" min="10" max="2000" step="10" value="150" aria-label="Monthly Client Orders Slider">
-      </div>
-      <div class="fg">
-        <div class="fh"><label for="qty">Average Order Quantity</label><span class="hint">1,000 to 500,000 units</span></div>
-        <div class="iw"><input type="number" id="qty" min="100" max="5000000" step="500" value="10000"></div>
-        <input type="range" id="qtyr" min="1000" max="500000" step="1000" value="10000" aria-label="Average Order Quantity Slider">
-      </div>
-      <div class="two">
-        <div class="fg">
-          <div class="fh"><label for="wc">Wholesale Cost / 1,000</label></div>
-          <div class="iw"><span class="pre">$</span><input type="number" id="wc" class="hp" min="0.01" max="1000" step="0.01" value="0.45"></div>
-        </div>
-        <div class="fg">
-          <div class="fh"><label for="rp">Agency Retail Price / 1,000</label></div>
-          <div class="iw"><span class="pre">$</span><input type="number" id="rp" class="hp" min="0.01" max="5000" step="0.01" value="2.50"></div>
-        </div>
-      </div>
-      <div class="tbox">
-        <span class="tlbl">Payment Gateway Funding Method</span>
-        <div class="gsw">
-          <button type="button" id="bc" class="gbtn ac" aria-pressed="true"><strong>0% Fee Binance Pay / Cryptomus USDT</strong><span>Zero gateway fee on deposits</span></button>
-          <button type="button" id="bd" class="gbtn" aria-pressed="false"><strong>Traditional Card / FX Fee (3.5%)</strong><span>Includes 3.5% processing overhead</span></button>
-        </div>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2 class="ctitle"><span>Monthly Profit Breakdown</span><span class="tag">USD</span></h2>
-      <div class="hkpi">
-        <div class="kpi kg"><div class="kt">Net Monthly Agency Profit</div><div class="kv gold" id="np">$3,075.00</div><div class="ks" id="ap">$36,900.00 projected annual profit</div></div>
-        <div class="kpi kb"><div class="kt">Profit Margin %</div><div class="kv blue" id="pm">82.0%</div><div class="ks" id="mk">5.56x retail markup</div></div>
-      </div>
-      <div class="skpi">
-        <div class="kpi"><div class="kt">Monthly Gross Revenue</div><div class="kv" id="gr">$3,750.00</div><div class="ks">Client billing total</div></div>
-        <div class="kpi"><div class="kt">Monthly Wholesale Cost</div><div class="kv" id="tc">$675.00</div><div class="ks" id="cn">0% Binance Pay / USDT fee</div></div>
-        <div class="kpi ke"><div class="kt">Gateway Fee Saved</div><div class="kv green" id="fs">$23.63</div><div class="ks" id="fn">$283.50 saved per year</div></div>
-      </div>
-      <div class="strip">
-        <span>Monthly Volume: <strong id="vol">1,500,000 units</strong></span>
-        <span>Wholesale: <strong id="wl">$0.45 / 1K</strong></span>
-        <span>Retail: <strong id="rl">$2.50 / 1K</strong></span>
-      </div>
-      <div class="ctas">
-        <a class="cta cp" href="https://bulkcheapservice.com/signup" target="_blank" rel="noopener noreferrer">Create Wholesale Account</a>
-        <a class="cta cs" href="https://bulkcheapservice.com/api" target="_blank" rel="noopener noreferrer">REST API v2 Documentation</a>
-        <a class="cta co" href="https://bulkcheapservice.com/blog/best-crypto-smm-panel-2027" target="_blank" rel="noopener noreferrer">Best Crypto SMM Panel (2027)</a>
-        <a class="cta co" href="https://bulkcheapservice.com/blog/smm-panel-api-reseller-evaluation-checklist-2027" target="_blank" rel="noopener noreferrer">Reseller Evaluation Checklist</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <span>BulkCheapService.com (operating since 2018) | 3,400+ Wholesale SMM Services | R30 to R365 Refill Tiers</span>
-    <div class="flinks">
-      <a href="https://bulkcheapservice.com/services" target="_blank" rel="noopener noreferrer">Service Catalog</a>
-      <a href="https://bulkcheapservice.com/faq" target="_blank" rel="noopener noreferrer">Refill FAQ</a>
-      <a href="https://github.com/vaidrogen-prog/bulkcheapservice-rest-api-v2-sdk" target="_blank" rel="noopener noreferrer">GitHub SDK</a>
-    </div>
-  </footer>
+<div class="badge">2027 Agency &amp; Child Panel Tool</div>
+<h1>SMM Reseller <span class="accent">Profit Margin Calculator</span> (2027)</h1>
+<p class="sub">Model monthly agency revenue, wholesale Perfect Panel API v2 fulfillment spend, and 0% Binance Pay and Cryptomus USDT deposit savings in real time.</p>
+<div class="presets">
+<span class="plbl">Presets:</span>
+<button type="button" class="pbtn active" data-o="150" data-q="10000" data-w="0.45" data-r="2.50">IG Followers R30 ($0.45 vs $2.50)</button>
+<button type="button" class="pbtn" data-o="320" data-q="25000" data-w="0.05" data-r="0.50">TikTok Views ($0.05 vs $0.50)</button>
+<button type="button" class="pbtn" data-o="90" data-q="5000" data-w="1.20" data-r="4.50">YouTube Retention ($1.20 vs $4.50)</button>
+<button type="button" class="pbtn" data-o="120" data-q="15000" data-w="0.80" data-r="3.20">Telegram Members ($0.80 vs $3.20)</button>
+</div>
+<main class="grid">
+<section class="card">
+<h2 class="ctitle"><span>Order Volume &amp; Pricing Inputs</span><span class="tag">Live Model</span></h2>
+<div class="fg">
+<div class="fh"><label for="mo">Monthly Client Orders</label><span class="hint">Orders per month</span></div>
+<div class="iw"><input type="number" id="mo" min="1" max="50000" step="1" value="150"></div>
+<input type="range" id="mor" min="10" max="2000" step="10" value="150" aria-label="Monthly Client Orders Slider">
+</div>
+<div class="fg">
+<div class="fh"><label for="qty">Average Order Quantity</label><span class="hint">1,000 to 500,000 units</span></div>
+<div class="iw"><input type="number" id="qty" min="100" max="5000000" step="500" value="10000"></div>
+<input type="range" id="qtyr" min="1000" max="500000" step="1000" value="10000" aria-label="Average Order Quantity Slider">
+</div>
+<div class="two">
+<div class="fg">
+<div class="fh"><label for="wc">Wholesale Cost / 1,000</label></div>
+<div class="iw"><span class="pre">$</span><input type="number" id="wc" class="hp" min="0.01" max="1000" step="0.01" value="0.45"></div>
+</div>
+<div class="fg">
+<div class="fh"><label for="rp">Agency Retail Price / 1,000</label></div>
+<div class="iw"><span class="pre">$</span><input type="number" id="rp" class="hp" min="0.01" max="5000" step="0.01" value="2.50"></div>
+</div>
+</div>
+<div class="tbox">
+<span class="tlbl">Payment Gateway Funding Method</span>
+<div class="gsw">
+<button type="button" id="bc" class="gbtn ac" aria-pressed="true"><strong>0% Fee Binance Pay / Cryptomus USDT</strong><span>Zero gateway fee on deposits</span></button>
+<button type="button" id="bd" class="gbtn" aria-pressed="false"><strong>Traditional Card / FX Fee (3.5%)</strong><span>Includes 3.5% processing overhead</span></button>
+</div>
+</div>
+</section>
+<section class="card">
+<h2 class="ctitle"><span>Monthly Profit Breakdown</span><span class="tag">USD</span></h2>
+<div class="hkpi">
+<div class="kpi khero"><div class="kt">Net Monthly Agency Profit</div><div class="kv" id="np">$3,075.00</div><div class="ks" id="ap">$36,900.00 projected annual profit</div></div>
+<div class="kpi km"><div class="kt">Profit Margin %</div><div class="kv accent" id="pm">82.0%</div><div class="ks" id="mk">5.56x retail markup</div></div>
+</div>
+<div class="skpi">
+<div class="kpi"><div class="kt">Monthly Gross Revenue</div><div class="kv" id="gr">$3,750.00</div><div class="ks">Client billing total</div></div>
+<div class="kpi"><div class="kt">Monthly Wholesale Cost</div><div class="kv" id="tc">$675.00</div><div class="ks" id="cn">0% Binance Pay / USDT fee</div></div>
+<div class="kpi ke"><div class="kt">Gateway Fee Saved</div><div class="kv ok" id="fs">$23.63</div><div class="ks" id="fn">$283.50 saved per year</div></div>
+</div>
+<div class="strip">
+<span>Monthly Volume: <strong id="vol">1,500,000 units</strong></span>
+<span>Wholesale: <strong id="wl">$0.45 / 1K</strong></span>
+<span>Retail: <strong id="rl">$2.50 / 1K</strong></span>
+</div>
+<div class="ctas">
+<a class="cta cp" href="https://bulkcheapservice.com/signup" target="_blank" rel="noopener noreferrer">Create Wholesale Account</a>
+<a class="cta cs" href="https://bulkcheapservice.com/api" target="_blank" rel="noopener noreferrer">REST API v2 Documentation</a>
+<a class="cta co" href="https://bulkcheapservice.com/blog/best-crypto-smm-panel-2027" target="_blank" rel="noopener noreferrer">Best Crypto SMM Panel (2027)</a>
+<a class="cta co" href="https://bulkcheapservice.com/blog/smm-panel-api-reseller-evaluation-checklist-2027" target="_blank" rel="noopener noreferrer">Reseller Evaluation Checklist</a>
+</div>
+</section>
+</main>
+<footer class="foot">
+<span>BulkCheapService.com (operating since 2018) | 3,400+ Wholesale SMM Services | R30 to R365 Refill Tiers</span>
+<div class="flinks">
+<a href="https://bulkcheapservice.com/services" target="_blank" rel="noopener noreferrer">Service Catalog</a>
+<a href="https://bulkcheapservice.com/faq" target="_blank" rel="noopener noreferrer">Refill FAQ</a>
+<a href="https://github.com/vaidrogen-prog/bulkcheapservice-rest-api-v2-sdk" target="_blank" rel="noopener noreferrer">GitHub SDK</a>
+</div>
+</footer>
 </div>
 <script>
-(function(){
-  var mo=document.getElementById("mo"),mor=document.getElementById("mor"),qty=document.getElementById("qty"),qtyr=document.getElementById("qtyr"),wc=document.getElementById("wc"),rp=document.getElementById("rp"),bc=document.getElementById("bc"),bd=document.getElementById("bd"),pbtns=document.querySelectorAll(".pbtn");
-  var np=document.getElementById("np"),ap=document.getElementById("ap"),pm=document.getElementById("pm"),mk=document.getElementById("mk"),gr=document.getElementById("gr"),tc=document.getElementById("tc"),cn=document.getElementById("cn"),fs=document.getElementById("fs"),fn=document.getElementById("fn"),vol=document.getElementById("vol"),wl=document.getElementById("wl"),rl=document.getElementById("rl");
-  var zeroCrypto=true;
-  function money(v){var s=Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});return v<0?("-$"+s):("$"+s);}
-  function calc(){
-    var o=Math.max(0,parseFloat(mo.value)||0),q=Math.max(0,parseFloat(qty.value)||0),w=Math.max(0,parseFloat(wc.value)||0),r=Math.max(0,parseFloat(rp.value)||0);
-    var u=o*q,k=u/1000,rev=k*r,base=k*w,fee=base*0.035,cost=zeroCrypto?base:(base+fee),saved=zeroCrypto?fee:0,prof=rev-cost,marg=rev>0?(prof/rev)*100:0,mult=w>0?(r/w):0;
-    gr.textContent=money(rev);tc.textContent=money(cost);np.textContent=money(prof);ap.textContent=money(prof*12)+" projected annual profit";pm.textContent=marg.toFixed(1)+"%";mk.textContent=mult.toFixed(2)+"x retail markup";
-    vol.textContent=Math.round(u).toLocaleString("en-US")+" units";wl.textContent=money(w)+" / 1K";rl.textContent=money(r)+" / 1K";
-    np.className="kv "+(prof<0?"neg":"gold");
-    if(zeroCrypto){cn.textContent="0% Binance Pay / USDT fee";fs.textContent=money(saved);fs.className="kv green";fn.textContent=money(saved*12)+" saved per year";}
-    else{cn.textContent="Includes "+money(fee)+" (3.5% Card/FX)";fs.textContent="$0.00";fs.className="kv neg";fn.textContent="Switch to Crypto to save "+money(fee)+"/mo";}
-  }
-  mo.addEventListener("input",function(){mor.value=Math.min(2000,Math.max(10,parseFloat(mo.value)||10));calc();});
-  mor.addEventListener("input",function(){mo.value=mor.value;calc();});
-  qty.addEventListener("input",function(){qtyr.value=Math.min(500000,Math.max(1000,parseFloat(qty.value)||1000));calc();});
-  qtyr.addEventListener("input",function(){qty.value=qtyr.value;calc();});
-  wc.addEventListener("input",calc);rp.addEventListener("input",calc);
-  bc.addEventListener("click",function(){zeroCrypto=true;bc.className="gbtn ac";bd.className="gbtn";bc.setAttribute("aria-pressed","true");bd.setAttribute("aria-pressed","false");calc();});
-  bd.addEventListener("click",function(){zeroCrypto=false;bd.className="gbtn ad";bc.className="gbtn";bd.setAttribute("aria-pressed","true");bc.setAttribute("aria-pressed","false");calc();});
-  pbtns.forEach(function(b){b.addEventListener("click",function(){pbtns.forEach(function(x){x.classList.remove("active");});b.classList.add("active");mo.value=b.getAttribute("data-o");mor.value=mo.value;qty.value=b.getAttribute("data-q");qtyr.value=qty.value;wc.value=b.getAttribute("data-w");rp.value=b.getAttribute("data-r");calc();});});
-  calc();
-})();
+(()=>{const $=id=>document.getElementById(id),mo=$("mo"),mor=$("mor"),qty=$("qty"),qtyr=$("qtyr"),wc=$("wc"),rp=$("rp"),bc=$("bc"),bd=$("bd");let zf=true;
+const fm=n=>(n<0?"-$":"$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const calc=()=>{const o=Math.max(0,+mo.value||0),q=Math.max(0,+qty.value||0),w=Math.max(0,+wc.value||0),r=Math.max(0,+rp.value||0),u=o*q,k=u/1000,rev=k*r,base=k*w,fee=zf?0:base*0.035,tot=base+fee,net=rev-tot,mar=rev>0?(net/rev)*100:0,sav=zf?base*0.035:0;
+$("gr").textContent=fm(rev);$("tc").textContent=fm(tot);$("cn").textContent=zf?"0% Binance Pay / USDT fee":"Includes 3.5% card fee ("+fm(fee)+")";
+$("fs").textContent=zf?fm(sav):"$0.00";$("fn").textContent=zf?fm(sav*12)+" saved per year":"Switch to 0% crypto to save "+fm(base*0.035)+"/mo";
+$("np").textContent=fm(net);$("ap").textContent=fm(net*12)+" projected annual profit";
+$("pm").textContent=mar.toFixed(1)+"%";$("pm").className="kv "+(mar>=0?"accent":"neg");
+$("mk").textContent=(w>0?(r/w).toFixed(2):"0.00")+"x retail markup";
+$("vol").textContent=u.toLocaleString("en-US")+" units";$("wl").textContent=fm(w)+" / 1K";$("rl").textContent=fm(r)+" / 1K";};
+const clr=()=>document.querySelectorAll(".pbtn").forEach(b=>b.classList.remove("active"));
+mo.oninput=()=>{mor.value=Math.min(2000,Math.max(10,+mo.value||10));clr();calc();};
+mor.oninput=()=>{mo.value=mor.value;clr();calc();};
+qty.oninput=()=>{qtyr.value=Math.min(500000,Math.max(1000,+qty.value||1000));clr();calc();};
+qtyr.oninput=()=>{qty.value=qtyr.value;clr();calc();};
+wc.oninput=()=>{clr();calc();};rp.oninput=()=>{clr();calc();};
+bc.onclick=()=>{zf=true;bc.className="gbtn ac";bd.className="gbtn";bc.setAttribute("aria-pressed","true");bd.setAttribute("aria-pressed","false");calc();};
+bd.onclick=()=>{zf=false;bc.className="gbtn";bd.className="gbtn ad";bc.setAttribute("aria-pressed","false");bd.setAttribute("aria-pressed","true");calc();};
+document.querySelectorAll(".pbtn").forEach(b=>b.onclick=()=>{clr();b.classList.add("active");mo.value=b.dataset.o;mor.value=b.dataset.o;qty.value=b.dataset.q;qtyr.value=b.dataset.q;wc.value=b.dataset.w;rp.value=b.dataset.r;calc();});
+calc();})();
 </script>
 </body>
 </html>
